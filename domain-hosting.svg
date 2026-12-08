@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" width="700" height="260" font-family="Arial, Tahoma, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="700" height="260" fill="#f8fafc" rx="12"/>
+  <text x="350" y="36" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">How a web page reaches the user</text>
+  <rect x="30" y="90" width="170" height="80" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="115" y="125" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e3a8a">Browser</text>
+  <text x="115" y="150" text-anchor="middle" font-size="14" fill="#1e3a8a">example.com</text>
+  <rect x="265" y="90" width="170" height="80" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="350" y="125" text-anchor="middle" font-size="18" font-weight="bold" fill="#78350f">DNS</text>
+  <text x="350" y="150" text-anchor="middle" font-size="14" fill="#78350f">name to IP address</text>
+  <rect x="500" y="90" width="170" height="80" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="585" y="125" text-anchor="middle" font-size="18" font-weight="bold" fill="#14532d">Web Server</text>
+  <text x="585" y="150" text-anchor="middle" font-size="14" fill="#14532d">Hosting (site files)</text>
+  <line x1="200" y1="115" x2="262" y2="115" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="435" y1="115" x2="497" y2="115" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="500" y1="150" x2="203" y2="150" stroke="#334155" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <text x="231" y="105" text-anchor="middle" font-size="13" fill="#334155">1</text>
+  <text x="466" y="105" text-anchor="middle" font-size="13" fill="#334155">2</text>
+  <text x="350" y="205" text-anchor="middle" font-size="14" fill="#334155">3 - The server sends the page files back to the browser</text>
+  <text x="350" y="235" text-anchor="middle" font-size="13" fill="#64748b">1: ask DNS for the IP | 2: request the page from the server | 3: browser displays it</text>
+</svg>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اساسيات استضافة الويب و اسماء النطاقات</title><link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #2563eb;
+            --accent-dark: #1e40af;
+            --ink: #0f172a;
+            --text: #334155;
+            --muted: #64748b;
+            --line: #e2e8f0;
+            --soft: #f1f5f9;
+        }
+        html { background: linear-gradient(135deg, #e0e7ff 0%, #f1f5f9 50%, #dbeafe 100%); min-height: 100%; }
+        body {
+            font-family: "Cairo", Tahoma, "Segoe UI", sans-serif;
+            color: var(--text);
+            line-height: 2;
+            font-size: 1.05rem;
+            max-width: 880px;
+            margin: 40px auto;
+            padding: 48px 56px;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+        }
+        h1 {
+            color: var(--ink);
+            font-size: 2rem;
+            line-height: 1.5;
+            margin: 0 0 20px;
+            padding-bottom: 16px;
+            border-bottom: 4px solid var(--accent);
+        }
+        h1 ~ p { margin: 4px 0; }
+        h2 {
+            color: var(--accent-dark);
+            font-size: 1.55rem;
+            margin: 2.6rem 0 1rem;
+            padding-right: 14px;
+            border-right: 6px solid var(--accent);
+        }
+        h3 { color: var(--ink); font-size: 1.2rem; margin: 2rem 0 0.5rem; }
+        p { margin: 0.8rem 0; text-align: justify; }
+        strong { color: var(--ink); }
+        hr { border: none; height: 1px; background: var(--line); margin: 28px 0; }
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 28px auto;
+            border-radius: 14px;
+            border: 1px solid var(--line);
+            box-shadow: 0 10px 28px rgba(37, 99, 235, 0.15);
+        }
+        code {
+            direction: ltr;
+            unicode-bidi: embed;
+            background: var(--soft);
+            color: var(--accent-dark);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.92em;
+        }
+        ol, ul { padding-right: 1.6rem; padding-left: 0; }
+        li { margin: 0.45rem 0; }
+        li::marker { color: var(--accent); font-weight: 700; }
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 20px 0;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            font-size: 0.97rem;
+        }
+        caption { caption-side: bottom; padding: 10px; color: var(--muted); font-size: 0.9rem; }
+        th {
+            background: var(--accent);
+            color: #ffffff;
+            padding: 14px 16px;
+            text-align: right;
+            border: none;
+        }
+        td { padding: 14px 16px; border: none; border-top: 1px solid var(--line); vertical-align: top; }
+        tr:nth-child(even) td { background: #f8fafc; }
+        tr:hover td { background: #eff6ff; }
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px dashed var(--accent);
+            transition: color 0.2s, border-color 0.2s;
+        }
+        a:hover { color: var(--accent-dark); border-bottom-style: solid; }
+        @media (max-width: 640px) {
+            body { margin: 0; padding: 24px 18px; border-radius: 0; font-size: 1rem; }
+            h1 { font-size: 1.5rem; }
+            h2 { font-size: 1.3rem; }
+            table { display: block; overflow-x: auto; }
+            p { text-align: right; }
+        }
+        button {
+            width: 100%;
+            font-size: 18px;
+            padding: 14px 30px;
+            border-radius: 10px;
+        cursor: pointer;
+        font-weight: bold;
+        background-color: #000000;
+        color: #ffffff;
+        border: 2px solid #000000;}
+        button:hover {
+            background-color: #333333;
+            border-color: #333333;
+        }
+    </style>
+</head>
+<body>
+<h1>تقرير بحثي مصغّر: أساسيات استضافة الويب وأسماء النطاقات</h1>
+    <p><strong>المقرر:</strong> تطبيقات الإنترنت والمنصات الإلكترونية</p>
+    <p><strong>إعداد الطالب:</strong> أحمد السيد طاهر شاهين</p>
+    <p><strong>الرقم الجامعي:</strong> 2500255</p>
+    <p><strong>السكشن:</strong> 4</p>
+    <p><strong>العام الدراسي:</strong> 2026</p>
+
+    <img src="domain-hosting.svg" alt="رسم توضيحي لرحلة طلب صفحة الويب: المتصفح ثم DNS ثم خادم الاستضافة" width="700">
+    <button onclick="welcome()">مرحباً بكم في موقعي</button>
+    <h2>المقدمة</h2>
+    <p>
+        أصبحت المواقع الإلكترونية جزءًا مهمًا من الحياة اليومية؛ فنستخدمها في التعلم والتواصل والتسوق
+        والحصول على المعلومات. ولكي يستطيع أي شخص زيارة موقع عبر الإنترنت، يحتاج الموقع عادةً إلى
+        <strong>اسم نطاق</strong> يسهل تذكّره، وإلى <strong>خدمة استضافة</strong> تحفظ ملفات الموقع وتتيح
+        الوصول إليها. يوضح هذا التقرير معنى اسم النطاق واستضافة الويب، وكيف يعمل نظام أسماء النطاقات
+        (<strong>DNS</strong>)، مع عرض مبسط لأنواع الاستضافة وخطوات وصول المستخدم إلى الموقع.
+    </p>
+
+    <h2>عرض الموضوع</h2>
+
+    <h3>أولًا: ما اسم النطاق وما عنوان URL؟</h3>
+    <p>
+        <strong>اسم النطاق (Domain Name)</strong> هو اسم مقروء يسهل على الناس تذكّره واستخدامه للوصول إلى موقع،
+        مثل <code>example.com</code>. أما <strong>عنوان URL</strong> فهو العنوان الكامل للمورد على الويب، وقد
+        يتضمن البروتوكول واسم النطاق والمسار إلى صفحة معينة. على سبيل المثال، في العنوان
+        <code dir="ltr">https://example.com/about</code> يكون <code>https</code> هو البروتوكول،
+        و<code>example.com</code> هو اسم النطاق، و<code>/about</code> هو مسار الصفحة.
+    </p>
+
+    <h3>لماذا نستخدم أسماء النطاقات؟</h3>
+    <p>
+        تتواصل أجهزة الإنترنت باستخدام <strong>عناوين IP</strong>، ولأن تذكّر هذه العناوين ليس عمليًا لمعظم
+        المستخدمين، تساعد أسماء النطاقات على استخدام أسماء واضحة بدلًا من إدخال عنوان IP مباشرة. ويمكن تسجيل
+        اسم النطاق من خلال جهة تسجيل نطاقات، ويُدفع عادةً مقابل استخدامه لمدة محددة مع تجديده عند انتهاء المدة.
+    </p>
+
+    <h3>ثانيًا: ما نظام أسماء النطاقات DNS؟</h3>
+    <p>
+        نظام أسماء النطاقات (<strong>DNS – Domain Name System</strong>) هو النظام الذي يساعد على ترجمة اسم
+        النطاق إلى عنوان IP مناسب حتى يتمكن المتصفح من الاتصال بالخادم الصحيح. ويمكن تشبيهه بدليل هاتف؛ يبحث
+        المستخدم عن اسم مفهوم، بينما يستخدم النظام المعلومات اللازمة للوصول إلى الجهاز المقصود. وقد تحتفظ بعض
+        الأجهزة أو الخوادم بنتائج سابقة مؤقتًا لتسريع عمليات الوصول اللاحقة.
+    </p>
+    <p>
+        <strong>مثال مبسّط:</strong> عندما يكتب المستخدم اسم موقع في المتصفح، يطلب الجهاز معلومات DNS، ثم
+        يستخدم عنوان IP الناتج للاتصال بالخادم أو بالخدمة التي تقدم محتوى الموقع. بعد ذلك يستقبل المتصفح
+        البيانات ويعرض الصفحة.
+    </p>
+
+    <h3>ثالثًا: ما استضافة الويب؟</h3>
+    <p>
+        <strong>استضافة الويب (Web Hosting)</strong> هي خدمة تتيح حفظ ملفات الموقع وبياناته على خادم متصل
+        بالإنترنت، بحيث يستطيع الزوار الوصول إليها. قد تشمل الملفات صفحات HTML وملفات CSS وJavaScript والصور،
+        وقد تتضمن المواقع الديناميكية قواعد بيانات وبرامج تعمل على الخادم. وتختلف إمكانات الاستضافة حسب
+        الخطة والخدمة.
+    </p>
+
+    <h3>كيف تظهر صفحة الويب للمستخدم؟</h3>
+    <ol>
+        <li>يكتب المستخدم عنوان الموقع في المتصفح أو يفتح رابطًا محفوظًا.</li>
+        <li>يستخدم الجهاز نظام <strong>DNS</strong> للوصول إلى عنوان الخادم المرتبط باسم النطاق.</li>
+        <li>يرسل المتصفح طلبًا إلى الخادم عبر الإنترنت.</li>
+        <li>يرسل الخادم الملفات أو البيانات المطلوبة، وقد يسترجع معلومات من قاعدة بيانات.</li>
+        <li>يعالج المتصفح البيانات ويعرض الصفحة للمستخدم.</li>
+    </ol>
+
+    <h3>العلاقة بين النطاق والاستضافة</h3>
+    <p>
+        اسم النطاق يشبه <strong>عنوان المبنى</strong> الذي يساعد الناس على العثور عليه، بينما تشبه الاستضافة
+        <strong>المكان الذي توجد فيه ملفات الموقع</strong>. لا يغني أحدهما عن الآخر في الموقع المعتاد؛ فامتلاك
+        اسم نطاق وحده لا يعني أن ملفات الموقع أصبحت منشورة، كما أن وجود ملفات على خادم لا يوفّر بالضرورة اسمًا
+        سهلًا للزوار. ويُربط النطاق بالاستضافة من خلال إعدادات DNS المناسبة.
+    </p>
+
+    <h3>رابعًا: الأنواع الشائعة لاستضافة الويب</h3>
+    <table border="1" cellpadding="8" cellspacing="0">
+        <caption>مقارنة مبسطة بين أنواع استضافة الويب</caption>
+        <tr>
+            <th>نوع الاستضافة</th>
+            <th>الفكرة الأساسية</th>
+            <th>مناسب لـ</th>
+        </tr>
+        <tr>
+            <td>الاستضافة المشتركة (Shared)</td>
+            <td>تتشارك عدة مواقع موارد خادم واحد، وغالبًا تكون أقل تكلفة وأسهل في الإدارة.</td>
+            <td>المواقع الشخصية والمشروعات الصغيرة.</td>
+        </tr>
+        <tr>
+            <td>الخادم الافتراضي الخاص (VPS)</td>
+            <td>بيئة افتراضية بموارد وتحكم أكبر، مع استمرار مشاركة الجهاز المادي.</td>
+            <td>المواقع التي تحتاج مرونة وتحكمًا إضافيين.</td>
+        </tr>
+        <tr>
+            <td>الخادم المخصص (Dedicated)</td>
+            <td>يُخصص خادم كامل لعميل واحد، لكنه عادةً أعلى تكلفة ويتطلب إدارة أكبر.</td>
+            <td>المشروعات الكبيرة أو ذات المتطلبات الخاصة.</td>
+        </tr>
+        <tr>
+            <td>الاستضافة السحابية (Cloud)</td>
+            <td>تعتمد على موارد بنية سحابية يمكن توزيعها أو توسيعها حسب تصميم الخدمة.</td>
+            <td>المواقع التي تحتاج قابلية للتوسع.</td>
+        </tr>
+    </table>
+
+    <h3>خامسًا: مثال تطبيقي مبسّط</h3>
+    <p>
+        لنفترض أن طالبًا يريد إنشاء موقع يعرض مشروعاته الدراسية. يمكنه اختيار اسم نطاق مناسب وتسجيله، ثم رفع
+        ملفات الموقع إلى خدمة استضافة. بعد ذلك يضبط سجلات <strong>DNS</strong> لربط اسم النطاق بخدمة
+        الاستضافة. وعندما يكتب زميله العنوان في المتصفح، يتم العثور على الخادم وإرسال محتوى الموقع إلى المتصفح.
+        وإذا غيّر الطالب شركة الاستضافة لاحقًا، فقد يستطيع الاحتفاظ باسم النطاق نفسه مع تحديث إعدادات DNS وفق
+        تعليمات الشركة الجديدة.
+    </p>
+
+    <h3>سادسًا: اعتبارات الأمان والاعتمادية</h3>
+    <p>
+        يتطلب تشغيل الموقع الاهتمام بتحديث البرامج المستخدمة، واختيار <strong>كلمات مرور قوية</strong>،
+        وتفعيل وسائل الحماية المتاحة، والاحتفاظ بنسخ احتياطية دورية. كما يُنصح باستخدام <strong>HTTPS</strong>
+        لحماية الاتصال بين المتصفح والموقع عندما تكون الخدمة مهيأة لذلك. ولا تعني الاستضافة وحدها أن الموقع
+        آمن تلقائيًا؛ فالأمان يتأثر بإعدادات الخادم والتطبيق وإدارة الحسابات.
+    </p>
+
+    <h2>الخاتمة</h2>
+    <p>
+        يتضح أن اسم النطاق والاستضافة يؤديان وظيفتين مختلفتين ومتكاملتين. فاسم النطاق يوفّر عنوانًا يسهل على
+        المستخدم تذكّره، ويساعد <strong>DNS</strong> على توجيه الطلب إلى الوجهة المناسبة، بينما تحفظ الاستضافة
+        ملفات الموقع وتتيح تقديمها للزوار. ويساعد فهم هذه المفاهيم على استيعاب كيفية عمل المواقع الإلكترونية،
+        كما يسهّل اتخاذ قرارات مناسبة عند إنشاء موقع جديد.
+    </p>
+
+    <h2>المراجع</h2>
+    <ul>
+        <li><a href="https://www.cloudflare.com/en-gb/learning/dns/glossary/what-is-a-domain-name/" target="_blank">Cloudflare Learning Center — شرح أسماء النطاقات</a></li>
+        <li><a href="https://developers.cloudflare.com/dns/concepts/" target="_blank">Cloudflare DNS Documentation — مفاهيم نظام DNS</a></li>
+        <li><a href="https://developers.cloudflare.com/fundamentals/manage-domains/" target="_blank">Cloudflare Fundamentals — إدارة أسماء النطاقات</a></li>
+    </ul>
+    <script>
+        function welcome() {
+            alert("مرحباً بكم في موقعي! شكراً لزيارتكم.");
+        }
+    </script>
+</body>
+</html>
